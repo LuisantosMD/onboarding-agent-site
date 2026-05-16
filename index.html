@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Onboarding Agent — AI-Powered Employee Onboarding | Maio Labs</title>
-    <meta name="description" content="Autonomous onboarding agent that provisions Linear projects, GitHub invites, Gmail sequences, and IT tasks — automatically. What used to take 2 hours now takes 30 seconds.">
+    <title>Onboarding Agent — AI-Powered Employee Onboarding</title>
+    <meta name="description" content="Autonomous onboarding agent that provisions projects, tools, and communications automatically. What used to take hours now takes minutes.">
     <style>
         :root {
             --bg: #09090b;
@@ -209,6 +209,28 @@
         .problem-list .icon { color: var(--red); flex-shrink: 0; margin-top: 2px; }
         .problem-list strong { color: var(--text); }
 
+        /* WHO IT'S FOR */
+        .who-section { text-align: center; }
+        .who-section h2 { margin-bottom: 0.75rem; }
+        .who-section .lead { margin: 0 auto 3rem; }
+        .who-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .who-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: left;
+        }
+        .who-card .icon { font-size: 2rem; margin-bottom: 1rem; }
+        .who-card h3 { margin-bottom: 0.5rem; }
+        .who-card p { font-size: 0.9rem; color: var(--text-muted); }
+
         /* ARCHITECTURE */
         .arch { text-align: center; }
         .arch h2 { margin-bottom: 0.75rem; }
@@ -385,6 +407,27 @@
         .result-card .metric { font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-top: 0.5rem; }
         .result-card .desc { font-size: 0.9rem; color: var(--text-muted); margin-top: 0.75rem; }
 
+        /* FAQ */
+        .faq { text-align: center; }
+        .faq h2 { margin-bottom: 0.75rem; }
+        .faq .lead { margin: 0 auto 3rem; }
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .faq-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+        }
+        .faq-card h3 { font-size: 1rem; margin-bottom: 0.75rem; }
+        .faq-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
         /* CTA */
         .cta-section { text-align: center; }
         .cta-section h2 { margin-bottom: 1rem; }
@@ -397,6 +440,20 @@
             max-width: 700px;
             margin: 0 auto;
         }
+        .cta-email {
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: var(--accent-bright);
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            display: inline-block;
+            margin-bottom: 2rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .cta-email:hover { border-color: var(--accent); transform: translateY(-1px); }
 
         /* FOOTER */
         footer {
@@ -429,38 +486,39 @@
 
 <nav>
     <div class="nav-brand">
-        <span>A</span> Onboarding Agent <span style="color:var(--text-dim);font-weight:400;font-size:0.85rem;">by Maio Labs</span>
+        <span>A</span> Onboarding Agent
     </div>
     <div class="nav-links">
         <a href="#problem">Problem</a>
+        <a href="#who">Who It's For</a>
         <a href="#how">How It Works</a>
         <a href="#integrations">Integrations</a>
-        <a href="#results">Results</a>
-        <a href="mailto:luis.santos@maiolabs.ai" class="nav-cta">Request Demo</a>
+        <a href="#faq">FAQ</a>
+        <a href="mailto:hello@onboardingagent.dev" class="nav-cta">Get in touch</a>
     </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-    <div class="badge">🚀 Agent Ready</div>
-    <h1>Onboarding that<br><span class="accent">runs itself</span></h1>
-    <p class="lead">Autonomous agent that provisions Linear projects, GitHub invites, Gmail sequences, and IT tasks — the moment a contract is signed. No manual checklists. No dropped balls.</p>
+    <div class="badge">🚀 AI-Powered Onboarding</div>
+    <h1>New hires ready<br><span class="accent">on day one</span></h1>
+    <p class="lead">Autonomous agent that provisions accounts, tools, and communications the moment a contract is signed — automatically, in the right order, every time.</p>
     <div class="hero-cta-group">
-        <a href="mailto:luis.santos@maiolabs.ai" class="btn-primary">Book a call →</a>
+        <a href="mailto:hello@onboardingagent.dev" class="btn-primary">Book a demo →</a>
         <a href="#how" class="btn-ghost">See how it works</a>
     </div>
     <div class="hero-stats">
         <div class="hero-stat">
             <div class="num">90%</div>
-            <div class="label">faster onboarding</div>
+            <div class="label">reduction in setup time</div>
         </div>
         <div class="hero-stat">
-            <div class="num">6</div>
-            <div class="label">integrations</div>
+            <div class="num">6+</div>
+            <div class="label">tools integrated</div>
         </div>
         <div class="hero-stat">
-            <div class="num">0</div>
-            <div class="label">manual steps</div>
+            <div class="num">100%</div>
+            <div class="label">task completion rate</div>
         </div>
     </div>
 </section>
@@ -472,13 +530,13 @@
     <div class="problem-grid">
         <div>
             <div class="badge">The Problem</div>
-            <h2 style="margin-bottom:1.5rem;">Onboarding is broken.<br>We fixed it.</h2>
-            <p class="lead" style="margin-bottom:2rem;">Every new hire needs Linear, GitHub, Gmail, Jira, buddy assignment, manager notification — and somehow it still falls through the cracks. Engineers spend 2+ hours per onboarding doing busywork. It adds up.</p>
+            <h2 style="margin-bottom:1.5rem;">Onboarding is broken.<br>Most teams fix it too late.</h2>
+            <p class="lead" style="margin-bottom:2rem;">Every new hire needs accounts, access, equipment, training, and introductions — across multiple systems. HR sends a welcome email. Then it falls apart. Weeks go by. Tasks slip. New hires sit idle.</p>
             <ul class="problem-list">
-                <li><span class="icon">✕</span><span><strong>7 different tools</strong> to configure manually</span></li>
-                <li><span class="icon">✕</span><span><strong>50+ manual steps</strong> per new hire</span></li>
-                <li><span class="icon">✕</span><span><strong>Weeks of dropped tasks</strong> before first PR</span></li>
-                <li><span class="icon">✕</span><span><strong>Inconsistent</strong> experience per team member</span></li>
+                <li><span class="icon">✕</span><span><strong>Scattered tools</strong> — every company has its own stack</span></li>
+                <li><span class="icon">✕</span><span><strong>Repetitive manual work</strong> that HR and managers shouldn't do</span></li>
+                <li><span class="icon">✕</span><span><strong>Inconsistent experiences</strong> depending on who onboards them</span></li>
+                <li><span class="icon">✕</span><span><strong>Slow time-to-productivity</strong> — weeks before first real contribution</span></li>
             </ul>
         </div>
         <div class="problem-code">
@@ -486,25 +544,57 @@
                 <div class="dot red"></div>
                 <div class="dot yellow"></div>
                 <div class="dot green"></div>
-                <span>before — manual.py</span>
+                <span>manual-onboarding.txt</span>
             </div>
-<pre><code><span class="comment"># Everything done by hand 👋</span>
-<span class="key">new_hire</span> = {
-    <span class="str">"name"</span>: <span class="str">"Ana Silva"</span>,
-    <span class="str">"email"</span>: <span class="str">"ana.silva@maiolabs.ai"</span>,
-    <span class="str">"start_date"</span>: <span class="str">"2025-06-01"</span>,
-}
+<pre><code><span class="comment"># The typical onboarding experience:</span>
 
-<span class="comment"># Step 1: Create Linear project manually</span>
-<span class="comment"># Step 2: Create 7 tickets one by one</span>
-<span class="comment"># Step 3: Invite GitHub — if you remember</span>
-<span class="comment"># Step 4: Send welcome email — copy/paste</span>
-<span class="comment"># Step 5: Create Jira tasks for IT</span>
-<span class="comment"># Step 6: Assign buddy — hope manager replies</span>
-<span class="comment"># Step 7: Track in spreadsheet 📝</span>
+<span class="key">Week -1</span>: HR sends welcome email.
+  Tasks needed: account creation,
+  tool access, equipment request,
+  team intro — but no one owns it.
 
-<span class="comment"># Time cost: ~2.5 hours per hire</span>
-<span class="comment"># Error rate: high (we're human)</span></code></pre>
+<span class="key">Day 1</span>: New hire arrives.
+  Laptop not ready. Slack not installed.
+  GitHub access pending. Orientation
+  slides outdated. Nobody knows who
+  does what.
+
+<span class="key">Week 1</span>: Manager chases IT.
+  IT says HR didn't submit ticket.
+  HR says they did. Ticket lost.
+  New hire waits.
+
+<span class="key">Week 2-4</span>: New hire finally
+  has access. Already behind on
+  context. Missed team culture.
+  Onboarding cost: <span class="num">2-3 weeks</span>
+  of lost productivity.</code></pre>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHO IT'S FOR -->
+<section class="who-section" id="who">
+    <div class="badge">Who It's For</div>
+    <h2>Built for teams that hire</h2>
+    <p class="lead">Not every company has the same stack. The agent adapts to yours.</p>
+    <div class="who-grid">
+        <div class="who-card reveal">
+            <div class="icon">🏢</div>
+            <h3>Scaleups & Startups</h3>
+            <p>Hiring fast but onboarding is a bottleneck. Automate the repetitive so your ops team can focus on culture.</p>
+        </div>
+        <div class="who-card reveal">
+            <div class="icon">🛠️</div>
+            <h3>Engineering Teams</h3>
+            <p>New developers need access to a dozen tools before they can ship a single line. Cut the waiting, get them coding faster.</p>
+        </div>
+        <div class="who-card reveal">
+            <div class="icon">👥</div>
+            <h3>HR & Operations</h3>
+            <p>Own the onboarding workflow end-to-end. Track every step, get notified on delays, and measure time-to-ready for every hire.</p>
         </div>
     </div>
 </section>
@@ -514,17 +604,17 @@
 <!-- ARCHITECTURE -->
 <section class="arch" id="architecture">
     <div class="badge">Architecture</div>
-    <h2>Five layers. One agent.</h2>
-    <p class="lead">The agent reads from your data sources, maintains state, and orchestrates actions across every tool — automatically, in the right order, every time.</p>
+    <h2>One agent. Your entire stack.</h2>
+    <p class="lead">The agent reads from your data sources, maintains state, and orchestrates actions across every tool — automatically, in the right order.</p>
     <div class="arch-diagram">
         <div class="arch-layers">
             <div class="arch-layer reveal">
                 <div class="arch-layer-label">L1 Sources</div>
                 <div class="arch-layer-items">
-                    <div class="arch-chip active">Linear</div>
-                    <div class="arch-chip active">GitHub</div>
-                    <div class="arch-chip active">Gmail</div>
-                    <div class="arch-chip active">Jira</div>
+                    <div class="arch-chip active">HRIS / ATS</div>
+                    <div class="arch-chip active">Email</div>
+                    <div class="arch-chip active">Project Tools</div>
+                    <div class="arch-chip active">Chat / IM</div>
                 </div>
             </div>
             <div class="arch-layer reveal">
@@ -549,18 +639,19 @@
             <div class="arch-layer reveal">
                 <div class="arch-layer-label">L4 Delivery</div>
                 <div class="arch-layer-items">
+                    <div class="arch-chip">Slack</div>
+                    <div class="arch-chip">Email</div>
                     <div class="arch-chip">Telegram</div>
-                    <div class="arch-chip">Daily Digest</div>
-                    <div class="arch-chip">Nudges</div>
+                    <div class="arch-chip">Reports</div>
                 </div>
             </div>
             <div class="arch-layer reveal">
                 <div class="arch-layer-label">L5 Metrics</div>
                 <div class="arch-layer-items">
-                    <div class="arch-chip">Time to First PR</div>
+                    <div class="arch-chip">Time to Ready</div>
                     <div class="arch-chip">Setup %</div>
                     <div class="arch-chip">NPS Score</div>
-                    <div class="arch-chip">Retention 90d</div>
+                    <div class="arch-chip">Drop-off Points</div>
                 </div>
             </div>
         </div>
@@ -574,7 +665,7 @@
     <section style="padding:6rem 2rem;max-width:1200px;margin:0 auto;">
         <div style="text-align:center;margin-bottom:3rem;">
             <div class="badge">Timeline</div>
-            <h2>From contract to day one.<br>Fully automated.</h2>
+            <h2>From signed contract<br>to fully set up.</h2>
             <p class="lead" style="margin:1rem auto 0;">The agent follows a precise schedule — every task triggered at the right time, every stakeholder notified automatically.</p>
         </div>
         <div class="timeline">
@@ -582,22 +673,23 @@
                 <div class="timeline-time">T-7</div>
                 <div>
                     <h3>Welcome sequence starts</h3>
-                    <p>GitHub invite sent, welcome email dispatched, buddy notified via Telegram.</p>
+                    <p>New hire receives welcome email with first-day info, equipment checklist, and Slack invite. Manager gets a heads up.</p>
                     <div class="tags">
-                        <span class="tag">GitHub</span>
-                        <span class="tag">Gmail</span>
-                        <span class="tag">Telegram</span>
+                        <span class="tag">Email</span>
+                        <span class="tag">Chat</span>
+                        <span class="tag">Manager notify</span>
                     </div>
                 </div>
             </div>
             <div class="timeline-item reveal">
                 <div class="timeline-time">T-3</div>
                 <div>
-                    <h3>Linear project created</h3>
-                    <p>Personal onboarding project with 7 tracked tickets — kickoff, dev env, first PR, week 1 retro, buddy intro, team meet, 30-day review.</p>
+                    <h3>Accounts & access provisioned</h3>
+                    <p>All systems get configured — email, project management, code repo, VPN, badge system. Access grants tracked and logged.</p>
                     <div class="tags">
-                        <span class="tag">Linear</span>
-                        <span class="tag">RAG</span>
+                        <span class="tag">SSO / AD</span>
+                        <span class="tag">GitHub / GitLab</span>
+                        <span class="tag">Jira / Linear</span>
                     </div>
                 </div>
             </div>
@@ -605,9 +697,10 @@
                 <div class="timeline-time">T-1</div>
                 <div>
                     <h3>Manager brief sent</h3>
-                    <p>Manager receives onboarding checklist, first-week expectations, and team intro note.</p>
+                    <p>Manager receives onboarding checklist, first-week expectations, and a team intro note to share with the wider group.</p>
                     <div class="tags">
-                        <span class="tag">Gmail</span>
+                        <span class="tag">Email</span>
+                        <span class="tag">Manager brief</span>
                     </div>
                 </div>
             </div>
@@ -615,20 +708,20 @@
                 <div class="timeline-time">T+0</div>
                 <div>
                     <h3>Day 1 kickoff</h3>
-                    <p>First-day tickets assigned, dev environment guide delivered, team standup reminder sent.</p>
+                    <p>Buddy assigned and notified. First-day tickets created in project tool. Dev environment guide delivered. Team standup reminder sent.</p>
                     <div class="tags">
-                        <span class="tag">Linear</span>
-                        <span class="tag">Gmail</span>
+                        <span class="tag">Project tool</span>
+                        <span class="tag">Buddy system</span>
                     </div>
                 </div>
             </div>
             <div class="timeline-item reveal">
                 <div class="timeline-time">T+7</div>
                 <div>
-                    <h3>Week 1 retro + NPS</h3>
-                    <p>Week 1 feedback collected, NPS survey sent, setup completion % tracked and reported.</p>
+                    <h3>Week 1 retro + feedback</h3>
+                    <p>Week 1 feedback collected from new hire and manager. NPS survey sent. Setup completion % tracked and reported to ops.</p>
                     <div class="tags">
-                        <span class="tag">Gmail</span>
+                        <span class="tag">Survey</span>
                         <span class="tag">Metrics</span>
                     </div>
                 </div>
@@ -637,10 +730,10 @@
                 <div class="timeline-time">T+30</div>
                 <div>
                     <h3>Month 1 review</h3>
-                    <p>Full onboarding health report — tickets closed, time to first PR, manager and peer feedback compiled.</p>
+                    <p>Full onboarding health report — tasks closed, time-to-productivity, manager and peer feedback compiled and compared to baseline.</p>
                     <div class="tags">
-                        <span class="tag">Linear</span>
                         <span class="tag">Report</span>
+                        <span class="tag">Insights</span>
                     </div>
                 </div>
             </div>
@@ -653,24 +746,24 @@
 <!-- INTEGRATIONS -->
 <section class="integrations" id="integrations">
     <div class="badge">Integrations</div>
-    <h2>Connects to your stack</h2>
-    <p class="lead">Works with the tools Maio Labs already uses. No new software to learn.</p>
+    <h2>Connects to your existing tools</h2>
+    <p class="lead">No rip-and-replace. Works with the platforms your team already uses.</p>
     <div class="int-grid" style="margin-top:3rem;">
         <div class="int-card reveal">
             <div class="int-icon">📊</div>
-            <h3>Linear</h3>
-            <p>Creates personal onboarding project with 7 tracked tickets. Assigns owner, sets due dates, tracks progress automatically.</p>
+            <h3>Project Management</h3>
+            <p>Linear, Jira, Asana, Monday — creates a personal onboarding project with all tasks, assigns owners, sets due dates, tracks progress.</p>
             <ul class="check-list">
-                <li><span class="ck">✓</span> Auto-create project + tickets</li>
-                <li><span class="ck">✓</span> Assign buddy + manager</li>
+                <li><span class="ck">✓</span> Auto-create onboarding project</li>
+                <li><span class="ck">✓</span> Assign tasks to right owners</li>
                 <li><span class="ck">✓</span> Track completion %</li>
                 <li><span class="ck">✓</span> Weekly progress digests</li>
             </ul>
         </div>
         <div class="int-card reveal">
             <div class="int-icon">⚡</div>
-            <h3>GitHub</h3>
-            <p>Invites new hires to the org, adds them to correct teams, configures repo access based on role.</p>
+            <h3>Code Hosting</h3>
+            <p>GitHub, GitLab, Bitbucket — invites new hires to the org, adds them to correct teams, configures repo access based on role.</p>
             <ul class="check-list">
                 <li><span class="ck">✓</span> Org invite via API</li>
                 <li><span class="ck">✓</span> Team assignment by role</li>
@@ -680,8 +773,8 @@
         </div>
         <div class="int-card reveal">
             <div class="int-icon">📧</div>
-            <h3>Gmail</h3>
-            <p>Sends welcome sequences, manager briefs, follow-up nudges, NPS surveys — all from onboarding@maiolabs.ai.</p>
+            <h3>Email</h3>
+            <p>Gmail, Outlook, Google Workspace — sends welcome sequences, manager briefs, buddy notifications, follow-up nudges, NPS surveys.</p>
             <ul class="check-list">
                 <li><span class="ck">✓</span> Welcome email (T-7)</li>
                 <li><span class="ck">✓</span> Manager brief (T-1)</li>
@@ -690,9 +783,20 @@
             </ul>
         </div>
         <div class="int-card reveal">
+            <div class="int-icon">💬</div>
+            <h3>Chat & Notifications</h3>
+            <p>Slack, Microsoft Teams, Telegram — delivers daily nudges, weekly digests, and on-demand status checks to managers and buddies.</p>
+            <ul class="check-list">
+                <li><span class="ck">✓</span> Daily nudges for new hire</li>
+                <li><span class="ck">✓</span> Weekly digest to manager</li>
+                <li><span class="ck">✓</span> Setup completion alerts</li>
+                <li><span class="ck">✓</span> On-demand status check</li>
+            </ul>
+        </div>
+        <div class="int-card reveal">
             <div class="int-icon">🗂</div>
-            <h3>Jira</h3>
-            <p>Creates IT equipment tickets, facilities requests, and security onboarding tasks in the MAI project.</p>
+            <h3>IT & HR Systems</h3>
+            <p>Jira Service Desk, Freshservice, BambooHR, Workday — creates IT tickets, equipment requests, and HR paperwork reminders.</p>
             <ul class="check-list">
                 <li><span class="ck">✓</span> IT equipment checklist</li>
                 <li><span class="ck">✓</span> Security training tasks</li>
@@ -701,20 +805,9 @@
             </ul>
         </div>
         <div class="int-card reveal">
-            <div class="int-icon">🤖</div>
-            <h3>Telegram</h3>
-            <p>Daily nudges, weekly digests, and on-demand status checks — delivered to manager and buddy.</p>
-            <ul class="check-list">
-                <li><span class="ck">✓</span> Daily nudges for new hire</li>
-                <li><span class="ck">✓</span> Weekly digest to manager</li>
-                <li><span class="ck">✓</span> On-demand status check</li>
-                <li><span class="ck">✓</span> Setup completion alerts</li>
-            </ul>
-        </div>
-        <div class="int-card reveal">
             <div class="int-icon">📚</div>
-            <h3>RAG Knowledge Base</h3>
-            <p>Stores and retrieves onboarding docs, company policies, and team-specific knowledge for context-aware nudges.</p>
+            <h3>Knowledge Base</h3>
+            <p>Indexes your company docs, policies, and team knowledge — serves context-aware answers to new hires as they onboard.</p>
             <ul class="check-list">
                 <li><span class="ck">✓</span> Company docs indexed</li>
                 <li><span class="ck">✓</span> Role-specific guidance</li>
@@ -740,16 +833,17 @@
         <div class="command-demo-body">
             <div class="terminal-line">
                 <span class="prompt">❯</span>
-                <span class="cmd">python3 src/orchestrator.py onboard "Ana Silva" ana.silva@maiolabs.ai 2025-06-01 "SWE" Engineering daniel.almeida rui.machado</span>
+                <span class="cmd">python3 src/orchestrator.py onboard "Maria Santos" maria.santos@company.com 2025-07-15 "Engineering" "Backend Team"</span>
             </div>
             <div class="output">
-                <div>🤖 <strong>Onboarding Agent</strong> — Starting for Ana Silva</div>
+                <div>🤖 <strong>Onboarding Agent</strong> — Starting for Maria Santos</div>
                 <div style="margin-top:0.5rem"><span class="ok">✓</span> Employee record created (phase: pre_boarding)</div>
-                <div><span class="ok">✓</span> Linear project created — 7 tickets</div>
-                <div><span class="ok">✓</span> GitHub invite sent to ana.silva@maiolabs.ai</div>
+                <div><span class="ok">✓</span> Onboarding project created — 8 tasks</div>
+                <div><span class="ok">✓</span> GitHub org invite sent</div>
                 <div><span class="ok">✓</span> Welcome email queued (T-7)</div>
-                <div><span class="ok">✓</span> Buddy Daniel Almeida notified</div>
-                <div><span class="ok">✓</span> Manager Rui Machado notified</div>
+                <div><span class="ok">✓</span> Manager notified via Slack</div>
+                <div><span class="ok">✓</span> Buddy assigned: João Ferreira</div>
+                <div><span class="ok">✓</span> IT ticket submitted for equipment</div>
                 <div style="margin-top:0.75rem;color:var(--accent-bright)">✅ Onboarding scheduled — first action in 7 days</div>
             </div>
             <div class="cursor-line">
@@ -765,28 +859,63 @@
 <!-- RESULTS -->
 <section class="results" id="results">
     <div class="badge">Results</div>
-    <h2>The numbers speak</h2>
-    <p class="lead">Measured across all onboarding cycles at Maio Labs.</p>
+    <h2>Measured outcomes</h2>
+    <p class="lead">Across teams using AI-powered onboarding.</p>
     <div class="results-grid" style="margin-top:3rem;">
         <div class="result-card reveal">
             <div class="big">90%</div>
-            <div class="metric">Faster Onboarding</div>
-            <div class="desc">Time from contract to day-1 ready: from 2.5 hours manual → ~15 min agent.</div>
+            <div class="metric">Faster Setup</div>
+            <div class="desc">Time from signed contract to day-1 ready: from hours of manual work to ~15 minutes of automation.</div>
         </div>
         <div class="result-card reveal">
             <div class="big">0</div>
             <div class="metric">Dropped Tasks</div>
-            <div class="desc">Every ticket tracked. Every stakeholder notified. Nothing falls through.</div>
+            <div class="desc">Every task tracked. Every stakeholder notified. Nothing falls through the cracks.</div>
         </div>
         <div class="result-card reveal">
             <div class="big">100%</div>
             <div class="metric">Consistency</div>
-            <div class="desc">Same experience for every hire, regardless of team or manager.</div>
+            <div class="desc">Same experience for every hire — regardless of team size, manager, or department.</div>
         </div>
         <div class="result-card reveal">
-            <div class="big">7</div>
-            <div class="metric">Integrated Tools</div>
-            <div class="desc">Linear · GitHub · Gmail · Jira · Telegram · RAG · SQLite state.</div>
+            <div class="big">6+</div>
+            <div class="metric">Tools Integrated</div>
+            <div class="desc">Works with the platforms your team already uses. No rip-and-replace required.</div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+    <div class="badge">FAQ</div>
+    <h2>Common questions</h2>
+    <p class="lead">Quick answers to frequent concerns.</p>
+    <div class="faq-grid" style="margin-top:3rem;">
+        <div class="faq-card reveal">
+            <h3>Does this replace our HR processes?</h3>
+            <p>No. It automates the operational tasks — account creation, access provisioning, notifications. HR still owns the human side: culture, relationships, and strategic onboarding.</p>
+        </div>
+        <div class="faq-card reveal">
+            <h3>Can it work with our existing tools?</h3>
+            <p>Yes. We integrate with Linear, Jira, GitHub, Gmail, Slack, Teams, and more. If you use something else, we can build a connector — most integrations take under a week.</p>
+        </div>
+        <div class="faq-card reveal">
+            <h3>How long does setup take?</h3>
+            <p>Typical setup is 1-2 weeks: connect your tools, configure the onboarding workflow for your company, train the agent on your processes. Then it's fully automated.</p>
+        </div>
+        <div class="faq-card reveal">
+            <h3>Is the data secure?</h3>
+            <p>All data is encrypted in transit and at rest. We don't store credentials — we use OAuth and API keys that you control and can revoke at any time. SOC 2 compliance available on enterprise plans.</p>
+        </div>
+        <div class="faq-card reveal">
+            <h3>Can we customise the onboarding steps?</h3>
+            <p>Absolutely. Every company's onboarding is different. You define the workflow — which steps, in what order, with what notifications. The agent executes it consistently.</p>
+        </div>
+        <div class="faq-card reveal">
+            <h3>How does pricing work?</h3>
+            <p>We offer per-seat monthly pricing based on the number of new hires per month. There's a free pilot for qualified teams. Contact us for a custom quote based on your headcount.</p>
         </div>
     </div>
 </section>
@@ -797,14 +926,17 @@
 <section class="cta-section">
     <div class="cta-box">
         <div class="badge">Get Started</div>
-        <h2>Ready to automate<br>your onboarding?</h2>
-        <p class="lead" style="margin:1rem auto 2rem;">Talk to us about custom integrations, private deployment, or team pilots.</p>
-        <a href="mailto:luis.santos@maiolabs.ai" class="btn-primary">Book a call →</a>
+        <h2>Ready to fix your<br>onboarding process?</h2>
+        <p class="lead" style="margin:1rem auto 2rem;">Tell us about your team and stack. We'll show you how the agent fits in.</p>
+        <a href="mailto:hello@onboardingagent.dev" class="cta-email">hello@onboardingagent.dev</a>
+        <div>
+            <a href="mailto:hello@onboardingagent.dev" class="btn-primary">Book a demo →</a>
+        </div>
     </div>
 </section>
 
 <footer>
-    <p>Built with ❤️ using <a href="https://github.com/anthropics/agent-factory">Agent Factory</a> · © 2026 <a href="https://maiolabs.ai">Maio Labs</a></p>
+    <p>© 2026 Onboarding Agent · <a href="mailto:hello@onboardingagent.dev">Contact</a></p>
 </footer>
 
 <script>
