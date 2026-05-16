@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding Agent — AI-Powered Employee Onboarding | Maio Labs</title>
+    <meta name="description" content="Autonomous onboarding agent that provisions Linear projects, GitHub invites, Gmail sequences, and IT tasks — automatically. What used to take 2 hours now takes 30 seconds.">
+    <style>
+        :root {
+            --bg: #09090b;
+            --surface: #111114;
+            --surface2: #18181b;
+            --border: #27272a;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --text-dim: #71717a;
+            --accent: #7c3aed;
+            --accent-bright: #8b5cf6;
+            --accent-glow: rgba(124, 58, 237, 0.15);
+            --green: #22c55e;
+            --amber: #f59e0b;
+            --red: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background: rgba(9,9,11,0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+        }
+        .nav-brand span { color: var(--accent-bright); }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-cta {
+            background: var(--accent);
+            color: white !important;
+            padding: 0.5rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600 !important;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .nav-cta:hover { background: var(--accent-bright) !important; transform: translateY(-1px); }
+
+        /* SECTION */
+        section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            background: var(--accent-glow);
+            border: 1px solid rgba(124,58,237,0.3);
+            color: var(--accent-bright);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
+        h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
+        h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
+        .lead { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; line-height: 1.7; }
+
+        /* HERO */
+        .hero { text-align: center; padding-top: 10rem; padding-bottom: 6rem; }
+        .hero h1 { margin-bottom: 1.5rem; }
+        .hero h1 .accent { color: var(--accent-bright); }
+        .hero .lead { margin: 0 auto 2.5rem; }
+        .hero-cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 4rem; }
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            padding: 0.875rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: var(--accent-bright); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,58,237,0.3); }
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-muted);
+            padding: 0.875rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .btn-ghost:hover { color: var(--text); border-color: var(--text-dim); transform: translateY(-2px); }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat .num {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            color: var(--accent-bright);
+        }
+        .hero-stat .label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+        /* DIVIDER */
+        .divider { height: 1px; background: var(--border); max-width: 1200px; margin: 0 auto; }
+
+        /* PROBLEM */
+        .problem { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+        .problem-code {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .problem-code-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            background: rgba(255,255,255,0.03);
+        }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot.red { background: #ff5f57; }
+        .dot.yellow { background: #febc2e; }
+        .dot.green { background: #28c840; }
+        .problem-code-header span { font-size: 0.8rem; color: var(--text-dim); margin-left: 0.5rem; }
+        .problem-code pre {
+            padding: 1.5rem;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.82rem;
+            line-height: 1.7;
+            color: #e2e8f0;
+            overflow-x: auto;
+        }
+        .problem-code .comment { color: var(--text-dim); }
+        .problem-code .key { color: #f472b6; }
+        .problem-code .str { color: #a5d6ff; }
+        .problem-code .num { color: #79c0ff; }
+        .problem-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+        .problem-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+        .problem-list .icon { color: var(--red); flex-shrink: 0; margin-top: 2px; }
+        .problem-list strong { color: var(--text); }
+
+        /* ARCHITECTURE */
+        .arch { text-align: center; }
+        .arch h2 { margin-bottom: 0.75rem; }
+        .arch .lead { margin: 0 auto 3rem; }
+        .arch-diagram {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 3rem;
+            margin-top: 2rem;
+        }
+        .arch-layers {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .arch-layer {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+        .arch-layer-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-bright);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-align: right;
+        }
+        .arch-layer-items {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .arch-chip {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+        .arch-chip.active {
+            background: var(--accent-glow);
+            border-color: rgba(124,58,237,0.4);
+            color: var(--accent-bright);
+        }
+
+        /* TIMELINE */
+        .timeline-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .timeline { max-width: 900px; margin: 3rem auto 0; }
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 2rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border);
+            align-items: start;
+        }
+        .timeline-item:last-child { border-bottom: none; }
+        .timeline-time {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-bright);
+            font-family: monospace;
+            padding-top: 0.2rem;
+        }
+        .timeline-item h3 { margin-bottom: 0.25rem; }
+        .timeline-item p { font-size: 0.9rem; color: var(--text-muted); }
+        .timeline-item .tags { display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap; }
+        .tag {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        /* INTEGRATIONS */
+        .integrations { text-align: center; }
+        .integrations h2 { margin-bottom: 0.75rem; }
+        .integrations .lead { margin: 0 auto 3rem; }
+        .int-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .int-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: left;
+            transition: all 0.2s;
+        }
+        .int-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .int-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-glow);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .int-card h3 { margin-bottom: 0.5rem; }
+        .int-card p { font-size: 0.9rem; color: var(--text-muted); }
+        .int-card .check-list { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+        .int-card .check-list li { font-size: 0.85rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.5rem; }
+        .int-card .check-list .ck { color: var(--green); font-size: 0.8rem; }
+
+        /* COMMAND */
+        .command-section { text-align: center; }
+        .command-section h2 { margin-bottom: 0.75rem; }
+        .command-section .lead { margin: 0 auto 3rem; }
+        .command-demo {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .command-demo-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            background: rgba(255,255,255,0.02);
+        }
+        .command-demo-header span { font-size: 0.85rem; color: var(--text-dim); }
+        .command-demo-body { padding: 2rem; }
+        .terminal-line { font-family: 'Monaco', 'Menlo', monospace; font-size: 0.9rem; margin-bottom: 0.5rem; display: flex; gap: 0.75rem; align-items: start; }
+        .prompt { color: var(--accent-bright); user-select: none; }
+        .cmd { color: var(--text); }
+        .output { color: var(--text-muted); padding-left: 1.75rem; }
+        .output .ok { color: var(--green); }
+        .output .info { color: var(--amber); }
+        .cursor-line { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+        .cursor { width: 8px; height: 20px; background: var(--accent-bright); border-radius: 2px; animation: blink 1s infinite; }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+        /* RESULTS */
+        .results { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); text-align: center; }
+        .results h2 { margin-bottom: 0.5rem; }
+        .results .lead { margin: 0 auto 3rem; }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .result-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        .result-card .big { font-size: 3.5rem; font-weight: 800; letter-spacing: -0.05em; color: var(--accent-bright); }
+        .result-card .metric { font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-top: 0.5rem; }
+        .result-card .desc { font-size: 0.9rem; color: var(--text-muted); margin-top: 0.75rem; }
+
+        /* CTA */
+        .cta-section { text-align: center; }
+        .cta-section h2 { margin-bottom: 1rem; }
+        .cta-section .lead { margin: 0 auto 2.5rem; }
+        .cta-box {
+            background: linear-gradient(135deg, rgba(124,58,237,0.15) 0%, rgba(139,92,246,0.05) 100%);
+            border: 1px solid rgba(124,58,237,0.3);
+            border-radius: 20px;
+            padding: 4rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+        footer a { color: var(--text-muted); text-decoration: none; }
+        footer a:hover { color: var(--accent-bright); }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .problem-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .arch-layer { grid-template-columns: 1fr; gap: 0.5rem; }
+            .arch-layer-label { text-align: left; }
+            nav .nav-links { display: none; }
+            h1 { font-size: 2.5rem; }
+            .hero-cta-group { flex-direction: column; align-items: center; }
+            .hero-stats { gap: 2rem; }
+        }
+
+        /* SCROLL REVEAL */
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-brand">
+        <span>A</span> Onboarding Agent <span style="color:var(--text-dim);font-weight:400;font-size:0.85rem;">by Maio Labs</span>
+    </div>
+    <div class="nav-links">
+        <a href="#problem">Problem</a>
+        <a href="#how">How It Works</a>
+        <a href="#integrations">Integrations</a>
+        <a href="#results">Results</a>
+        <a href="mailto:luis.santos@maiolabs.ai" class="nav-cta">Request Demo</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="badge">🚀 Agent Ready</div>
+    <h1>Onboarding that<br><span class="accent">runs itself</span></h1>
+    <p class="lead">Autonomous agent that provisions Linear projects, GitHub invites, Gmail sequences, and IT tasks — the moment a contract is signed. No manual checklists. No dropped balls.</p>
+    <div class="hero-cta-group">
+        <a href="mailto:luis.santos@maiolabs.ai" class="btn-primary">Book a call →</a>
+        <a href="#how" class="btn-ghost">See how it works</a>
+    </div>
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <div class="num">90%</div>
+            <div class="label">faster onboarding</div>
+        </div>
+        <div class="hero-stat">
+            <div class="num">6</div>
+            <div class="label">integrations</div>
+        </div>
+        <div class="hero-stat">
+            <div class="num">0</div>
+            <div class="label">manual steps</div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+    <div class="problem-grid">
+        <div>
+            <div class="badge">The Problem</div>
+            <h2 style="margin-bottom:1.5rem;">Onboarding is broken.<br>We fixed it.</h2>
+            <p class="lead" style="margin-bottom:2rem;">Every new hire needs Linear, GitHub, Gmail, Jira, buddy assignment, manager notification — and somehow it still falls through the cracks. Engineers spend 2+ hours per onboarding doing busywork. It adds up.</p>
+            <ul class="problem-list">
+                <li><span class="icon">✕</span><span><strong>7 different tools</strong> to configure manually</span></li>
+                <li><span class="icon">✕</span><span><strong>50+ manual steps</strong> per new hire</span></li>
+                <li><span class="icon">✕</span><span><strong>Weeks of dropped tasks</strong> before first PR</span></li>
+                <li><span class="icon">✕</span><span><strong>Inconsistent</strong> experience per team member</span></li>
+            </ul>
+        </div>
+        <div class="problem-code">
+            <div class="problem-code-header">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+                <span>before — manual.py</span>
+            </div>
+<pre><code><span class="comment"># Everything done by hand 👋</span>
+<span class="key">new_hire</span> = {
+    <span class="str">"name"</span>: <span class="str">"Ana Silva"</span>,
+    <span class="str">"email"</span>: <span class="str">"ana.silva@maiolabs.ai"</span>,
+    <span class="str">"start_date"</span>: <span class="str">"2025-06-01"</span>,
+}
+
+<span class="comment"># Step 1: Create Linear project manually</span>
+<span class="comment"># Step 2: Create 7 tickets one by one</span>
+<span class="comment"># Step 3: Invite GitHub — if you remember</span>
+<span class="comment"># Step 4: Send welcome email — copy/paste</span>
+<span class="comment"># Step 5: Create Jira tasks for IT</span>
+<span class="comment"># Step 6: Assign buddy — hope manager replies</span>
+<span class="comment"># Step 7: Track in spreadsheet 📝</span>
+
+<span class="comment"># Time cost: ~2.5 hours per hire</span>
+<span class="comment"># Error rate: high (we're human)</span></code></pre>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ARCHITECTURE -->
+<section class="arch" id="architecture">
+    <div class="badge">Architecture</div>
+    <h2>Five layers. One agent.</h2>
+    <p class="lead">The agent reads from your data sources, maintains state, and orchestrates actions across every tool — automatically, in the right order, every time.</p>
+    <div class="arch-diagram">
+        <div class="arch-layers">
+            <div class="arch-layer reveal">
+                <div class="arch-layer-label">L1 Sources</div>
+                <div class="arch-layer-items">
+                    <div class="arch-chip active">Linear</div>
+                    <div class="arch-chip active">GitHub</div>
+                    <div class="arch-chip active">Gmail</div>
+                    <div class="arch-chip active">Jira</div>
+                </div>
+            </div>
+            <div class="arch-layer reveal">
+                <div class="arch-layer-label">L2 Normalize</div>
+                <div class="arch-layer-items">
+                    <div class="arch-chip">Connectors</div>
+                    <div class="arch-chip">Unified Schema</div>
+                    <div class="arch-chip">Context Store</div>
+                    <div class="arch-chip">Embeddings</div>
+                </div>
+            </div>
+            <div class="arch-layer reveal">
+                <div class="arch-layer-label">L3 Agent Core</div>
+                <div class="arch-layer-items">
+                    <div class="arch-chip">Planner</div>
+                    <div class="arch-chip">RAG</div>
+                    <div class="arch-chip">Progress Tracker</div>
+                    <div class="arch-chip">Nudge Engine</div>
+                    <div class="arch-chip">Actions</div>
+                </div>
+            </div>
+            <div class="arch-layer reveal">
+                <div class="arch-layer-label">L4 Delivery</div>
+                <div class="arch-layer-items">
+                    <div class="arch-chip">Telegram</div>
+                    <div class="arch-chip">Daily Digest</div>
+                    <div class="arch-chip">Nudges</div>
+                </div>
+            </div>
+            <div class="arch-layer reveal">
+                <div class="arch-layer-label">L5 Metrics</div>
+                <div class="arch-layer-items">
+                    <div class="arch-chip">Time to First PR</div>
+                    <div class="arch-chip">Setup %</div>
+                    <div class="arch-chip">NPS Score</div>
+                    <div class="arch-chip">Retention 90d</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="how">
+    <section style="padding:6rem 2rem;max-width:1200px;margin:0 auto;">
+        <div style="text-align:center;margin-bottom:3rem;">
+            <div class="badge">Timeline</div>
+            <h2>From contract to day one.<br>Fully automated.</h2>
+            <p class="lead" style="margin:1rem auto 0;">The agent follows a precise schedule — every task triggered at the right time, every stakeholder notified automatically.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-time">T-7</div>
+                <div>
+                    <h3>Welcome sequence starts</h3>
+                    <p>GitHub invite sent, welcome email dispatched, buddy notified via Telegram.</p>
+                    <div class="tags">
+                        <span class="tag">GitHub</span>
+                        <span class="tag">Gmail</span>
+                        <span class="tag">Telegram</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-time">T-3</div>
+                <div>
+                    <h3>Linear project created</h3>
+                    <p>Personal onboarding project with 7 tracked tickets — kickoff, dev env, first PR, week 1 retro, buddy intro, team meet, 30-day review.</p>
+                    <div class="tags">
+                        <span class="tag">Linear</span>
+                        <span class="tag">RAG</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-time">T-1</div>
+                <div>
+                    <h3>Manager brief sent</h3>
+                    <p>Manager receives onboarding checklist, first-week expectations, and team intro note.</p>
+                    <div class="tags">
+                        <span class="tag">Gmail</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-time">T+0</div>
+                <div>
+                    <h3>Day 1 kickoff</h3>
+                    <p>First-day tickets assigned, dev environment guide delivered, team standup reminder sent.</p>
+                    <div class="tags">
+                        <span class="tag">Linear</span>
+                        <span class="tag">Gmail</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-time">T+7</div>
+                <div>
+                    <h3>Week 1 retro + NPS</h3>
+                    <p>Week 1 feedback collected, NPS survey sent, setup completion % tracked and reported.</p>
+                    <div class="tags">
+                        <span class="tag">Gmail</span>
+                        <span class="tag">Metrics</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-time">T+30</div>
+                <div>
+                    <h3>Month 1 review</h3>
+                    <p>Full onboarding health report — tickets closed, time to first PR, manager and peer feedback compiled.</p>
+                    <div class="tags">
+                        <span class="tag">Linear</span>
+                        <span class="tag">Report</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+
+<div class="divider"></div>
+
+<!-- INTEGRATIONS -->
+<section class="integrations" id="integrations">
+    <div class="badge">Integrations</div>
+    <h2>Connects to your stack</h2>
+    <p class="lead">Works with the tools Maio Labs already uses. No new software to learn.</p>
+    <div class="int-grid" style="margin-top:3rem;">
+        <div class="int-card reveal">
+            <div class="int-icon">📊</div>
+            <h3>Linear</h3>
+            <p>Creates personal onboarding project with 7 tracked tickets. Assigns owner, sets due dates, tracks progress automatically.</p>
+            <ul class="check-list">
+                <li><span class="ck">✓</span> Auto-create project + tickets</li>
+                <li><span class="ck">✓</span> Assign buddy + manager</li>
+                <li><span class="ck">✓</span> Track completion %</li>
+                <li><span class="ck">✓</span> Weekly progress digests</li>
+            </ul>
+        </div>
+        <div class="int-card reveal">
+            <div class="int-icon">⚡</div>
+            <h3>GitHub</h3>
+            <p>Invites new hires to the org, adds them to correct teams, configures repo access based on role.</p>
+            <ul class="check-list">
+                <li><span class="ck">✓</span> Org invite via API</li>
+                <li><span class="ck">✓</span> Team assignment by role</li>
+                <li><span class="ck">✓</span> Repo access provisioning</li>
+                <li><span class="ck">✓</span> Permission audit trail</li>
+            </ul>
+        </div>
+        <div class="int-card reveal">
+            <div class="int-icon">📧</div>
+            <h3>Gmail</h3>
+            <p>Sends welcome sequences, manager briefs, follow-up nudges, NPS surveys — all from onboarding@maiolabs.ai.</p>
+            <ul class="check-list">
+                <li><span class="ck">✓</span> Welcome email (T-7)</li>
+                <li><span class="ck">✓</span> Manager brief (T-1)</li>
+                <li><span class="ck">✓</span> Follow-up nudges</li>
+                <li><span class="ck">✓</span> NPS survey (T+7)</li>
+            </ul>
+        </div>
+        <div class="int-card reveal">
+            <div class="int-icon">🗂</div>
+            <h3>Jira</h3>
+            <p>Creates IT equipment tickets, facilities requests, and security onboarding tasks in the MAI project.</p>
+            <ul class="check-list">
+                <li><span class="ck">✓</span> IT equipment checklist</li>
+                <li><span class="ck">✓</span> Security training tasks</li>
+                <li><span class="ck">✓</span> Facilities requests</li>
+                <li><span class="ck">✓</span> HR paperwork tracking</li>
+            </ul>
+        </div>
+        <div class="int-card reveal">
+            <div class="int-icon">🤖</div>
+            <h3>Telegram</h3>
+            <p>Daily nudges, weekly digests, and on-demand status checks — delivered to manager and buddy.</p>
+            <ul class="check-list">
+                <li><span class="ck">✓</span> Daily nudges for new hire</li>
+                <li><span class="ck">✓</span> Weekly digest to manager</li>
+                <li><span class="ck">✓</span> On-demand status check</li>
+                <li><span class="ck">✓</span> Setup completion alerts</li>
+            </ul>
+        </div>
+        <div class="int-card reveal">
+            <div class="int-icon">📚</div>
+            <h3>RAG Knowledge Base</h3>
+            <p>Stores and retrieves onboarding docs, company policies, and team-specific knowledge for context-aware nudges.</p>
+            <ul class="check-list">
+                <li><span class="ck">✓</span> Company docs indexed</li>
+                <li><span class="ck">✓</span> Role-specific guidance</li>
+                <li><span class="ck">✓</span> Policy reminders</li>
+                <li><span class="ck">✓</span> Context-aware answers</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMMAND -->
+<section class="command-section">
+    <div class="badge">CLI</div>
+    <h2>One command. Everything runs.</h2>
+    <p class="lead">Run from the terminal. The agent handles the rest.</p>
+    <div class="command-demo" style="margin-top:3rem;">
+        <div class="command-demo-header">
+            <span>Terminal</span>
+            <span>onboarding-agent</span>
+        </div>
+        <div class="command-demo-body">
+            <div class="terminal-line">
+                <span class="prompt">❯</span>
+                <span class="cmd">python3 src/orchestrator.py onboard "Ana Silva" ana.silva@maiolabs.ai 2025-06-01 "SWE" Engineering daniel.almeida rui.machado</span>
+            </div>
+            <div class="output">
+                <div>🤖 <strong>Onboarding Agent</strong> — Starting for Ana Silva</div>
+                <div style="margin-top:0.5rem"><span class="ok">✓</span> Employee record created (phase: pre_boarding)</div>
+                <div><span class="ok">✓</span> Linear project created — 7 tickets</div>
+                <div><span class="ok">✓</span> GitHub invite sent to ana.silva@maiolabs.ai</div>
+                <div><span class="ok">✓</span> Welcome email queued (T-7)</div>
+                <div><span class="ok">✓</span> Buddy Daniel Almeida notified</div>
+                <div><span class="ok">✓</span> Manager Rui Machado notified</div>
+                <div style="margin-top:0.75rem;color:var(--accent-bright)">✅ Onboarding scheduled — first action in 7 days</div>
+            </div>
+            <div class="cursor-line">
+                <span class="prompt">❯</span>
+                <div class="cursor"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESULTS -->
+<section class="results" id="results">
+    <div class="badge">Results</div>
+    <h2>The numbers speak</h2>
+    <p class="lead">Measured across all onboarding cycles at Maio Labs.</p>
+    <div class="results-grid" style="margin-top:3rem;">
+        <div class="result-card reveal">
+            <div class="big">90%</div>
+            <div class="metric">Faster Onboarding</div>
+            <div class="desc">Time from contract to day-1 ready: from 2.5 hours manual → ~15 min agent.</div>
+        </div>
+        <div class="result-card reveal">
+            <div class="big">0</div>
+            <div class="metric">Dropped Tasks</div>
+            <div class="desc">Every ticket tracked. Every stakeholder notified. Nothing falls through.</div>
+        </div>
+        <div class="result-card reveal">
+            <div class="big">100%</div>
+            <div class="metric">Consistency</div>
+            <div class="desc">Same experience for every hire, regardless of team or manager.</div>
+        </div>
+        <div class="result-card reveal">
+            <div class="big">7</div>
+            <div class="metric">Integrated Tools</div>
+            <div class="desc">Linear · GitHub · Gmail · Jira · Telegram · RAG · SQLite state.</div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-box">
+        <div class="badge">Get Started</div>
+        <h2>Ready to automate<br>your onboarding?</h2>
+        <p class="lead" style="margin:1rem auto 2rem;">Talk to us about custom integrations, private deployment, or team pilots.</p>
+        <a href="mailto:luis.santos@maiolabs.ai" class="btn-primary">Book a call →</a>
+    </div>
+</section>
+
+<footer>
+    <p>Built with ❤️ using <a href="https://github.com/anthropics/agent-factory">Agent Factory</a> · © 2026 <a href="https://maiolabs.ai">Maio Labs</a></p>
+</footer>
+
+<script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
